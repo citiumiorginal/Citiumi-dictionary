@@ -22,6 +22,7 @@ jobs:
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/filesystem@7 @capacitor/share@7 @capacitor-mlkit/translation@7
           npx cap init "Citiumi Dictionary" com.citiumi.dictionary --web-dir www
           npx cap add android
+          grep -rl "requireWifi()" node_modules/@capacitor-mlkit/translation/android | xargs -r sed -i 's/\.requireWifi()//g'
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
