@@ -19,9 +19,16 @@ jobs:
           mkdir www
           cp index.html www/
           npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/filesystem@7 @capacitor/share@7 @capacitor-mlkit/translation@7
+          npm install @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/filesystem@8 @capacitor/share@8 @capacitor-mlkit/translation@8 @capacitor-mlkit/text-recognition@8
           npx cap init "Citiumi Dictionary" com.citiumi.dictionary --web-dir www
           npx cap add android
+          RES=android/app/src/main/res
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            for n in ic_launcher ic_launcher_round; do
+              convert icon.png -resize ${d#*:}x${d#*:} $RES/mipmap-${d%:*}/$n.png
+            done
+          done
+          rm -rf $RES/mipmap-anydpi-v26
           grep -rl "requireWifi()" node_modules/@capacitor-mlkit/translation/android | xargs -r sed -i 's/\.requireWifi()//g'
           cd android
           chmod +x gradlew
